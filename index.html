@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wuhan Voyager - Winter 2025 (Slide Edition)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET & VARS --- */
+        :root {
+            --wuhan-blue: #005F8C;
+            --wuhan-red: #C2332F;
+            --warm-grey: #FAF9F6;
+            --charcoal: #282828;
+            --text-grey: #444;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: #1a1a1a; /* Dark background for presentation focus */
+            font-family: 'Lato', sans-serif;
+            color: var(--text-grey);
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        /* --- SLIDE CONTAINER (16:9 Aspect Ratio) --- */
+        .page {
+            width: 1280px;
+            height: 720px; /* Fixed Slide Height */
+            background-color: var(--warm-grey);
+            /* --- NEW BACKGROUND: REDESIGNED RIVER WAVES TEXTURE (MORE VISIBLE) --- */
+            /* Increased stroke-opacity to 0.08 and stroke-width to 1.5 for better visibility */
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 10 Q 25 20 50 10 T 100 10' fill='none' stroke='%23005F8C' stroke-opacity='0.08' stroke-width='1.5'/%3E%3C/svg%3E");
+            background-size: 60px 12px; /* Scale the waves */
+            margin-bottom: 50px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden; /* Hide overflow to maintain slide look */
+            padding: 50px 80px; /* Wider padding for slides */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- TYPOGRAPHY SCALING --- */
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--wuhan-blue); }
+        p { font-size: 1rem; margin-bottom: 15px; text-align: justify; }
+        
+        /* Headers */
+        h2.section-title {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            border-bottom: 3px solid var(--wuhan-red);
+            padding-bottom: 8px;
+            margin-bottom: 25px;
+            display: inline-block;
+            letter-spacing: 1px;
+            position: relative;
+            background: rgba(255,255,255,0.6); /* Slight background for readability over texture */
+            padding-right: 10px;
+        }
+        
+        h3.subsection-title {
+            font-size: 1.2rem;
+            color: var(--wuhan-blue);
+            margin-top: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        h3.subsection-title::before {
+            content: ''; display: inline-block; width: 8px; height: 8px; background: var(--wuhan-red); margin-right: 10px;
+        }
+
+        /* Layouts */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            height: 100%;
+            align-content: start;
+        }
+        
+        .three-cols {
+            column-count: 3;
+            column-gap: 40px;
+            height: 100%; /* Ensure text fills the height */
+        }
+
+        /* Images */
+        figure { margin: 10px 0 20px 0; width: 100%; }
+        figure img { width: 100%; height: 250px; object-fit: cover; display: block; } /* Fixed height for slide layout stability */
+        figcaption { font-size: 0.8rem; color: #666; font-style: italic; text-align: center; margin-top: 5px; }
+
+        /* --- PAGE 1: COVER --- */
+        #cover {
+            padding: 0;
+            background-image: url('cover.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+        .cover-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 60%, rgba(0,95,140,0.6) 100%);
+        }
+        .masthead { position: absolute; top: 40px; left: 0; width: 100%; text-align: center; z-index: 10; }
+        .masthead h1 { font-size: 4rem; color: white; font-style: italic; margin: 0; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        .masthead p { font-family: 'Lato'; font-weight: 700; color: var(--wuhan-red); background: rgba(255,255,255,0.9); display: inline-block; padding: 4px 12px; font-size: 0.9rem; }
+
+        .cover-content { position: absolute; bottom: 60px; left: 80px; z-index: 10; max-width: 600px; }
+        .cover-content h2 { font-size: 3.5rem; color: white; line-height: 1.1; margin-bottom: 15px; text-transform: uppercase; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+        .cover-content p { color: rgba(255,255,255,0.9); font-size: 1.1rem; letter-spacing: 2px; border-top: 2px solid var(--wuhan-red); padding-top: 15px; display: inline-block; }
+
+        .keywords-vertical {
+            position: absolute; top: 50%; right: 120px; transform: translateY(-50%);
+            display: flex; flex-direction: column; gap: 20px; z-index: 10;
+        }
+        .keywords-vertical span {
+            font-family: 'Playfair Display'; font-weight: 900; font-size: 4rem; 
+            color: rgba(255,255,255,0.7); /* Increased opacity for better visibility */
+            text-shadow: 0 4px 15px rgba(0,0,0,0.6); /* Stronger shadow to pop against image */
+            text-transform: uppercase; writing-mode: vertical-rl; text-orientation: mixed;
+        }
+
+        /* --- PAGE 2: CONTENTS --- */
+        #toc { 
+            background-image: url('toc_bg.jpg');
+            background-size: cover;
+            /* Light overlay to make text readable */
+            background: linear-gradient(rgba(250,249,246,0.95), rgba(250,249,246,0.95)), url('toc_bg.jpg');
+        }
+        .toc-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 40px;
+            position: relative; z-index: 5;
+        }
+        .toc-item { display: flex; justify-content: space-between; margin-bottom: 25px; border-bottom: 1px dotted #bbb; padding-bottom: 5px; }
+        .toc-item .title { font-family: 'Playfair Display'; font-weight: 700; font-size: 1.4rem; color: var(--charcoal); }
+        .toc-item .page-num { font-family: 'Lato'; color: var(--wuhan-blue); font-weight: bold; font-size: 1.2rem; }
+
+        /* Crane Silhouette Styling */
+        .crane-silhouette {
+            position: absolute;
+            bottom: -20px; /* Slight offset */
+            right: 0px;
+            height: 350px;
+            width: auto;
+            opacity: 0.15; /* Subtle watermark effect */
+            z-index: 1; /* Behind text if overlapped */
+            pointer-events: none;
+        }
+
+        /* --- FULL PAGE IMAGE --- */
+        .full-page-img { padding: 0; position: relative; }
+        .full-page-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        
+        /* Fixed: Renamed from .caption-overlay to .caption-bar to match HTML */
+        .caption-bar {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            background: rgba(255,255,255,0.9); padding: 25px 50px;
+            display: flex; align-items: center; justify-content: space-between;
+            z-index: 20;
+        }
+        
+        .caption-side {
+            position: absolute; top: 0; right: 0; width: 300px; height: 100%;
+            background: rgba(255,255,255,0.9); padding: 40px;
+            display: flex; flex-direction: column; justify-content: center;
+            z-index: 20;
+        }
+        .caption-float-box {
+            position: absolute; background: rgba(255,255,255,0.95); padding: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2); max-width: 350px;
+            z-index: 20;
+        }
+
+        .caption-text h3 { margin: 0; font-size: 1.5rem; color: var(--wuhan-blue); line-height: 1.2; font-family: 'Playfair Display', serif; }
+        .caption-text p { margin: 5px 0 0 0; font-size: 0.9rem; color: #666; font-style: italic; font-family: 'Lato', sans-serif; }
+
+        /* --- TABLES & BOXES --- */
+        .flight-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 10px; 
+            font-size: 0.9rem; 
+            border: 1px solid #ccc; /* Add border */
+            background: rgba(255,255,255,0.8); /* Semi-transparent white bg for readability */
+        }
+        .flight-table th { 
+            background: var(--wuhan-blue); 
+            color: white; 
+            padding: 10px; 
+            text-align: left; 
+            border: 1px solid #ccc; /* Add border to header */
+        }
+        .flight-table td { 
+            padding: 10px; 
+            border-bottom: 1px solid #ddd; 
+            border: 1px solid #ccc; /* Add border to cells */
+        }
+        .info-box { background: rgba(230,240,245,0.9); padding: 20px; border-left: 4px solid var(--wuhan-blue); font-size: 0.9rem; margin-top: 20px; }
+        
+        /* --- POEM --- */
+        .poem-center {
+            display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%;
+            text-align: center; padding: 40px; border: 1px solid #ddd;
+            background: rgba(255,255,255,0.5); /* Subtle bg for poem */
+        }
+        .poem-text { font-family: 'Playfair Display'; font-style: italic; font-size: 2rem; color: var(--wuhan-blue); margin-bottom: 20px; }
+
+        /* --- PAGE NUMBERS WITH WAVE BACKGROUND --- */
+        .slide-num { 
+            position: absolute; 
+            bottom: 0; 
+            right: 0; 
+            /* Size for the wave */
+            width: 150px; 
+            height: 100px;
+            z-index: 30;
+            
+            /* Flex to align text bottom-right */
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding-bottom: 20px;
+            padding-right: 30px;
+            
+            /* Text Style */
+            font-weight: bold; 
+            color: var(--wuhan-blue);
+            font-family: 'Lato', sans-serif;
+            font-size: 1.2rem;
+            
+            /* Wave SVG Background - Wuhan Blue 10% Opacity */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 C 60 100 40 0 150 0 V 100 Z' fill='rgba(0, 95, 140, 0.1)' /%3E%3C/svg%3E");
+            background-size: cover;
+            background-repeat: no-repeat;
+            pointer-events: none;
+        }
+
+        /* --- SPLIT LAYOUT FOR FOOD --- */
+        .split-page { padding: 0 !important; } /* FIX: Ensure padding is removed for full bleed */
+        .food-split { display: grid; grid-template-rows: 1fr 1fr; height: 100%; width: 100%; padding: 0; }
+        .food-half { position: relative; overflow: hidden; }
+        .food-half img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .food-caption {
+             position: absolute; bottom: 20px; left: 20px; background: rgba(255,255,255,0.9); padding: 10px 20px;
+             font-family: 'Playfair Display'; font-weight: bold; color: var(--wuhan-blue);
+        }
+        
+        /* Drop Cap for Reflections */
+        .drop-cap {
+            float: left;
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            line-height: 0.8;
+            padding-right: 8px;
+            padding-top: 4px;
+            color: var(--wuhan-blue);
+            font-weight: 700;
+        }
+        
+        /* Pull Quote for Reflections */
+        .pull-quote {
+            margin: 40px 0;
+            padding: 20px;
+            text-align: center;
+            border-top: 2px solid var(--wuhan-blue);
+            border-bottom: 2px solid var(--wuhan-blue);
+        }
+        .pull-quote p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--wuhan-red);
+            font-style: italic;
+            margin: 0;
+        }
+        
+        /* --- NEW REFLECTIONS LAYOUT CLASSES --- */
+        .reflection-container {
+             display: flex; 
+             flex-direction: column; 
+             justify-content: space-between; 
+             height: 100%;
+        }
+        .reflection-top {
+            display: flex; 
+            gap: 60px; 
+            height: 60%;
+        }
+        .reflection-main-text {
+            flex: 1.2; 
+            padding-right: 20px;
+            font-size: 1.05rem;
+        }
+        .reflection-keywords {
+            flex: 0.8; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            gap: 25px;
+            border-left: 2px solid #ddd; 
+            padding-left: 40px;
+        }
+        .keyword-item h3 {
+            font-size: 2rem; 
+            margin-bottom: 5px; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+        }
+        .keyword-item p {
+            font-size: 0.9rem; 
+            margin: 0; 
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .reflection-bottom-quote {
+            height: 30%; 
+            background-color: var(--wuhan-blue); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 0 60px; 
+            position: relative; 
+            margin-top: 20px;
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1h2v2H1V1zm4 0h2v2H5V1zm4 0h2v2H9V1z' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E");
+        }
+        .reflection-bottom-quote p {
+            color: white; 
+            font-family: 'Playfair Display'; 
+            font-style: italic; 
+            font-size: 2.2rem; 
+            text-align: center; 
+            margin: 0; 
+            line-height: 1.3;
+        }
+        /* Big Quote Mark decoration */
+        .reflection-bottom-quote::before {
+            content: '“';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-family: 'Playfair Display';
+            font-size: 8rem;
+            color: rgba(255,255,255,0.1);
+            line-height: 1;
+        }
+        
+        /* Guide Styles */
+        .guide-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; height: 100%; margin-top: 20px;}
+        .guide-col { border-top: 4px solid var(--wuhan-blue); padding-top: 20px; }
+        .guide-col h3 { color: var(--wuhan-blue); font-size: 1.5rem; margin-bottom: 20px; }
+        .guide-list li { margin-bottom: 15px; font-size: 1rem; color: #555; list-style: none; padding-left: 20px; position: relative; }
+        .guide-list li::before { content: "•"; color: var(--wuhan-red); font-weight: bold; position: absolute; left: 0; }
+        .highlight-price { color: var(--wuhan-red); font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+    <!-- SLIDE 1: COVER -->
+    <div class="page" id="cover">
+        <div class="cover-overlay"></div>
+        <div class="masthead">
+            <h1>THE VOYAGER</h1>
+            <p>WUHAN EDITION • WINTER 2025</p>
+        </div>
+        
+        <div class="keywords-vertical">
+            <span>SOUL</span>
+            <span style="color: var(--wuhan-red); text-shadow: 0 4px 10px rgba(0,0,0,0.8);">STEEL</span>
+            <span>STEAM</span>
+        </div>
+
+        <div class="cover-content">
+            <div class="cover-title">
+                <h2>Uncovering the Pulse<br>of Central China</h2>
+                <p>A JOURNEY BY SONG JINCHENG</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: CONTENTS -->
+    <div class="page" id="toc">
+        <h2 class="section-title" style="font-size: 3rem; margin-top: 40px;">CONTENTS</h2>
+        <div class="toc-grid">
+            <div>
+                <div class="toc-item"><span class="title">Introduction</span> <span class="page-num">03</span></div>
+                <div class="toc-item"><span class="title">Logistics of Arrival</span> <span class="page-num">04</span></div>
+                <div class="toc-item"><span class="title">Destination Highlights</span> <span class="page-num">05</span></div>
+                <div class="toc-item"><span class="title">Culinary Journey</span> <span class="page-num">09</span></div>
+            </div>
+            <div>
+                <div class="toc-item"><span class="title">Experiences & Activities</span> <span class="page-num">12</span></div>
+                <div class="toc-item"><span class="title">Reflections</span> <span class="page-num">14</span></div>
+                <div class="toc-item"><span class="title">Practical Guide</span> <span class="page-num">15</span></div>
+                <div class="toc-item"><span class="title">Conclusion</span> <span class="page-num">16</span></div>
+            </div>
+        </div>
+        
+        <!-- THE CRANE SILHOUETTE IS BACK -->
+        <img src="crane.png" class="crane-silhouette" alt="Crane Silhouette">
+
+        <div style="position: absolute; bottom: 50px; left: 80px; font-style: italic; color: #666; font-size: 1.2rem; z-index: 5;">
+            "Wuhan, Different Every Day!"
+        </div>
+        <div class="slide-num">02</div>
+    </div>
+
+    <!-- SLIDE 3: INTRO -->
+    <div class="page">
+        <h2 class="section-title">Introduction</h2>
+        <div class="content-grid">
+            <div>
+                <figure>
+                    <img src="14.jpg" alt="Yangtze">
+                    <figcaption>The First Bridge of the Yangtze.</figcaption>
+                </figure>
+                <p><strong>While the waters of the Yangtze are ever-flowing, the river remains the timeless soul of the city.</strong> Situated at the confluence of the mighty Yangtze and the Han River, Wuhan stands not merely as the geographical centre of China, but also as an emotional and historical anchor.</p>
+                <p>For centuries, this metropolis—an agglomeration of the three distinct towns of Wuchang, Hankou, and Hanyang—has long thrived as a crossroads of commerce, poetry, and revolution.</p>
+            </div>
+            <div>
+                <figure>
+                    <img src="5.jpg" alt="City">
+                    <figcaption>Wuhan: The Heart of China.</figcaption>
+                </figure>
+                <p>The journey to Wuhan is frequently driven by a curiosity to understand the "Chicago of China". However, upon arrival, one discovers that this industrial legacy is not confined to the past; it is the steel spine underpinning the city's modern ambitions.</p>
+                <div class="pull-quote" style="margin-top: 20px;">
+                    <p>"Wuhan, Different Every Day!"</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-num">03</div>
+    </div>
+
+    <!-- SLIDE 4: FULL PAGE - OLD HANKOU -->
+    <div class="page full-page-img">
+        <img src="12.jpg" alt="Old Hankou">
+        <div class="caption-bar">
+            <div class="caption-text">
+                <h3>Street Scene of Old Hankou Architecture.</h3>
+                <p>(Source: 699pic.com)</p>
+            </div>
+        </div>
+        <!-- Page number removed for full-page immersion -->
+    </div>
+
+    <!-- SLIDE 5: LOGISTICS -->
+    <div class="page">
+        <h2 class="section-title">Logistics of Arrival</h2>
+        <div class="content-grid">
+            <div>
+                <h3 class="subsection-title">The Flight Strategy: KUL to WUH</h3>
+                <p>For Malaysian travellers, the route is now well-established. As of 2026, the key decision lies between direct efficiency and cost-effectiveness.</p>
+                <table class="flight-matrix flight-table">
+                    <thead><tr><th>Airline</th><th>Type</th><th>Time</th><th>Highlights</th></tr></thead>
+                    <tbody>
+                        <tr style="background:#f0f8ff; font-weight:bold; color:var(--wuhan-blue);"><td>China Eastern</td><td>Direct</td><td>5h 10m</td><td>Efficient (Red-eye)</td></tr>
+                        <tr><td>Thai AirAsia</td><td>1 Stop</td><td>9-12h</td><td>Budget Friendly</td></tr>
+                        <tr><td>China Southern</td><td>1 Stop</td><td>9h 30m</td><td>Full Service</td></tr>
+                        <tr><td>XiamenAir</td><td>1 Stop</td><td>10h 15m</td><td>Via Xiamen (XMN)</td></tr>
+                    </tbody>
+                </table>
+                <h3 class="subsection-title">Airport to City</h3>
+                <ul style="list-style: none; padding-left: 0; font-size: 0.95rem;">
+                    <li style="margin-bottom: 8px;"><strong>Metro Line 2 (Pink Line):</strong> Most reliable. Cuts through Hankou to Wuchang. <br><span style="color:#666; font-size:0.85rem;">Cost: ~RMB 7-9 (~MYR 4.3-5.5) | Time: ~60-70 mins</span></li>
+                    <li style="margin-bottom: 8px;"><strong>Ride-Hailing (DiDi):</strong> Best for luggage. Follow "Online Car Hailing" signs. <br><span style="color:#666; font-size:0.85rem;">Cost: RMB 60-100 (~MYR 37-61) | Time: 45-60 mins</span></li>
+                    <li><strong>Taxi:</strong> Have address in Chinese. Drivers rarely speak English. <br><span style="color:#666; font-size:0.85rem;">Metered, starts at RMB 10 (~MYR 6)</span></li>
+                </ul>
+            </div>
+            <!-- FIXED LAYOUT FOR SLIDE 5 -->
+            <div style="display:flex; flex-direction:column; height:100%;">
+                <div>
+                    <h3 class="subsection-title">Seamless Entry</h3>
+                    <p><strong>Visa-Free:</strong> Malaysian citizens enjoy 30 days visa-free entry. The process is frictionless at immigration.</p>
+                </div>
+                
+                <div class="info-box">
+                    <h4>Travel Essentials</h4>
+                    <ul>
+                        <li><strong>Time Zone:</strong> Same as KUL (GMT+8). No jet lag!</li>
+                        <li><strong>Payment:</strong> Link credit card to Alipay or Touch 'n Go.</li>
+                        <li><strong>Connectivity:</strong> Roaming or eSIM needed (No Google).</li>
+                    </ul>
+                </div>
+                
+                <div style="flex-grow: 1; min-height: 0; margin-top: 20px; position: relative;">
+                     <img src="7.jpg" style="width: 100%; height: 85%; object-fit: cover; display: block;" alt="Airport">
+                </div>
+            </div>
+        </div>
+        <div class="slide-num">05</div>
+    </div>
+
+    <!-- SLIDE 6: HIGHLIGHTS 1 -->
+    <div class="page">
+        <h2 class="section-title">Destination Highlights</h2>
+        <div class="content-grid">
+            <div>
+                <h3 class="subsection-title">The Yellow Crane Tower</h3>
+                <p>A visit to Wuhan would be incomplete without ascending the Yellow Crane Tower. Standing atop Snake Hill in Wuchang, it watches over the river like a sentinel, ranking among "Four Great Towers of China". It is often considered the symbol of Wuhan, representing the city's rich history and cultural heritage.</p>
+                <p>Though the structure has been destroyed by fire and warfare and rebuilt numerous times—most recently in 1985—the spirit remains ancient. Its unique architectural style, with flying eaves, is distinctive of the Chu culture.</p>
+                <p>As visitors climb the five-storey pavilion, they tread in the footsteps of poets. Legend has it that the great Tang dynasty poet Li Bai once visited, intending to write a poem, but upon seeing a masterpiece by Cui Hao, he put down his brush in admiration.</p>
+                <p>From the top balcony, the view is breathtaking. The Yangtze River stretches out like a golden ribbon, and the majestic First Yangtze River Bridge cuts through the fog.</p>
+            </div>
+            <div class="poem-center">
+                <figure>
+                    <img src="30.jpg" alt="Yellow Crane Tower Detail" style="height: 250px; width: 100%; object-fit: cover; margin-bottom: 20px;">
+                </figure>
+                <p class="poem-text" style="font-size: 1.6rem;">"The solitary sail is a distant shadow,<br>on the edge of a blue void."</p>
+                <p class="poem-author">— Li Bai</p>
+            </div>
+        </div>
+        <div class="slide-num">06</div>
+    </div>
+
+    <!-- SLIDE 7: FULL PAGE - YELLOW CRANE TOWER -->
+    <div class="page full-page-img">
+        <img src="10.jpg" alt="Tower">
+        <div class="caption-side"> <!-- Correct class name applied here -->
+            <div class="caption-text">
+                <h3>Soaring Eaves of the Yellow Crane Tower.</h3>
+                <p>(Source: 699pic.com)</p>
+            </div>
+        </div>
+        <!-- Page number removed for full-page immersion -->
+    </div>
+
+    <!-- SLIDE 8: HIGHLIGHTS 2 (FIXED LAYOUT) -->
+    <div class="page">
+        <div class="content-grid" style="grid-template-columns: 1fr 1fr; gap: 40px;">
+            <!-- Left Column: Museum (Big Focus) -->
+            <div style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                <div>
+                    <h3 class="subsection-title">Hubei Provincial Museum</h3>
+                    <p>To understand the depth of Chu culture, an afternoon spent at the Hubei Provincial Museum is indispensable. The collection here rivals the best in the world.</p>
+                    <figure>
+                        <img src="13.jpg" style="height: 280px; width: 100%; object-fit: cover;" alt="Sword">
+                        <figcaption>TThe 2,400-Year-Old Zenghouyi Chime Bells. (Photo by author).</figcaption>
+                    </figure>
+                    <p><strong>Sword of Goujian:</strong> An archaeological miracle, unrusted after 2,000 years. A testament to ancient metallurgy.</p>
+                    <p><strong>Chime Bells:</strong> Visitors might be fortunate enough to catch a live performance where musicians play replicas of these ancient instruments. The sound is ethereal—a melody travelling through 2,400 years of history.</p>
+                </div>
+            </div>
+            
+            <!-- Right Column: East Lake & Bridge (Stacked with margin) -->
+            <div style="display: flex; flex-direction: column; gap: 30px; height: 100%; padding-bottom: 20px;">
+                <div style="flex: 1; display: flex; flex-direction: column;">
+                    <h3 class="subsection-title">East Lake (Donghu)</h3>
+                    <div style="display: flex; gap: 20px; align-items: flex-start; height: 100%;">
+                         <div style="width: 50%;">
+                            <img src="19.jpg" style="width: 100%; height: 180px; object-fit: cover;" alt="Cherry">
+                            <div style="font-size: 0.7rem; color: #888; font-style: italic; margin-top: 5px;">(Source: 699pic.com)</div>
+                         </div>
+                         <p style="font-size: 0.95rem; width: 50%;">Six times larger than West Lake. In spring, the Cherry Blossom Garden transforms into a pink sea. Ideal for cycling along the 100km Greenway.</p>
+                    </div>
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column;">
+                    <h3 class="subsection-title">Yangtze River Bridge</h3>
+                    <div style="display: flex; gap: 20px; align-items: flex-start; height: 100%;">
+                        <div style="width: 50%;">
+                            <img src="18.jpg" style="width: 100%; height: 180px; object-fit: cover;" alt="Bridge Small">
+                            <div style="font-size: 0.7rem; color: #888; font-style: italic; margin-top: 5px;">(Source: 699pic.com)</div>
+                         </div>
+                         <p style="font-size: 0.95rem; width: 50%;">Mao Zedong once envisioned, "A single bridge would span the north and south." This vision became reality with this Soviet-style marvel. Walking across takes 30 mins, with river winds howling below.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-num">08</div>
+    </div>
+
+    <!-- SLIDE 9: FULL PAGE - BRIDGE -->
+    <div class="page full-page-img">
+        <img src="16.jpg" alt="Bridge">
+        <div class="caption-bar">
+            <div class="caption-text">
+                <h3>The Yangtze River Bridge Illuminated at Night.</h3>
+                <p>(Source: 699pic.com)</p>
+            </div>
+        </div>
+        <!-- Page number removed for full-page immersion -->
+    </div>
+
+    <!-- SLIDE 10: CULINARY -->
+    <div class="page">
+        <h2 class="section-title">Culinary Journey</h2>
+        <div class="content-grid">
+            <div>
+                <h3 class="subsection-title">The Ritual of "Guo Zao"</h3>
+                <p>Breakfast in Wuhan is a serious ritual. <strong>Hot Dry Noodles</strong> are the signature dish—alkaline noodles coated in rich sesame paste. Heavy and satisfying. <span class="highlight-price">Price: 6 RMB (~MYR 3.7)</span>.</p>
+                <p><strong>Doupi:</strong> Sticky rice and meat pressed between egg skins, fried golden. A unique textural contrast.</p>
+                <figure>
+                    <img src="6.2.jpg" style="height: 300px; object-fit: cover;" alt="Noodles">
+                </figure>
+            </div>
+            <div>
+                <h3 class="subsection-title">Winter Comfort & Dinner</h3>
+                <p><strong>Lotus Root Soup:</strong> The soul of winter. Starchy lotus roots stewed with ribs for hours. A warm embrace.</p>
+                <p><strong>Wuchang Fish:</strong> A freshwater delicacy, best paired with "Purple Gold" (Hongshan Vegetable Moss).</p>
+                <figure>
+                    <img src="1.jpg" style="height: 300px; object-fit: cover;" alt="Soup">
+                </figure>
+            </div>
+        </div>
+        <div class="slide-num">10</div>
+    </div>
+
+    <!-- SLIDE 11: FULL PAGE - FOOD SPLIT -->
+    <div class="page split-page">
+        <div class="food-split">
+            <div class="food-half">
+                <img src="6.jpg" alt="Noodles">
+                <div class="food-caption">Mixing Hot Dry Noodles with Sesame Paste.<br>
+                <span style="font-size: 0.8rem; font-weight: normal; color: #444; font-family: 'Lato', sans-serif; font-style: italic;">(Photo by author)</span></div>
+            </div>
+            <div class="food-half">
+                <img src="3.jpg" alt="Doupi">
+                <div class="food-caption">Golden Doupi, Fresh From the Pan.<br>
+                <span style="font-size: 0.8rem; font-weight: normal; color: #444; font-family: 'Lato', sans-serif; font-style: italic;">(Photo by author)</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: FULL PAGE - DUCK NECKS -->
+    <div class="page full-page-img">
+        <img src="4.jpg" alt="Market">
+        <div class="caption-float-box" style="top: 50px; right: 50px;">
+            <h3>Spicy duck necks from a street stall.</h3>
+            <p>(Photo by author)</p>
+        </div>
+        <!-- Page number removed for full-page immersion -->
+    </div>
+
+    <!-- SLIDE 13: EXPERIENCES -->
+    <div class="page">
+        <h2 class="section-title">Experiences & Activities</h2>
+        <div class="content-grid">
+            <div>
+                <h3 class="subsection-title">Hankou Waterfront</h3>
+                <p>The "Living Room" of Wuhan. Where colonial architecture meets kite flyers and ballroom dancers. It's where Steel meets Soul.</p>
+                <figure>
+                    <img src="8.jpg" style="height: 300px; object-fit: cover;" alt="Kites">
+                    <figcaption>People Flying Kites at Hankou Waterfront. (Photo by author)</figcaption>
+                </figure>
+            </div>
+            <div>
+                <h3 class="subsection-title">The River Ferry</h3>
+                <p>For 1.5 RMB <span class="highlight-price">(~MYR 0.9)</span>, cross the Yangtze on a humble boat. A nostalgic connection to the river's rhythm.</p>
+                <h3 class="subsection-title">Winter Swimmers</h3>
+                <p>Locals known as "Daye" (Grandpas) braving the icy currents. A testament to the city's resilience.</p>
+                <!-- FIX: width:100% to match text width, height:auto to maintain aspect ratio. Removed max-height -->
+                <figure>
+                    <img src="29.png" style="height: 300px; object-fit: cover;" alt="Swimmers">
+                    <figcaption>Winter Swimmers. (Photo by author)</figcaption>
+                </figure>
+            </div>
+        </div>
+        <div class="slide-num">13</div>
+    </div>
+
+    <!-- SLIDE 14: FULL PAGE - SWIMMERS -->
+    <div class="page full-page-img">
+        <img src="17.png" alt="Swimmers Full">
+        <div class="caption-float-box" style="bottom: 50px; right: 50px;">
+            <h3>Winter Swimmers Braving the Yangtze.</h3>
+            <p>(Photo by author)</p>
+        </div>
+        <!-- Page number removed for full-page immersion -->
+    </div>
+
+    <!-- SLIDE 15: REFLECTIONS (NEW LAYOUT) -->
+    <div class="page" id="slide15">
+        <div class="reflection-container">
+            <!-- Top Section: Narrative + Keywords -->
+            <div class="reflection-top">
+                <!-- Left: Narrative -->
+                <div class="reflection-main-text">
+                    <h2 class="section-title" style="margin-bottom: 25px;">Reflections</h2>
+                    <p><span class="drop-cap">W</span>uhan bears the bold title of "City of Heroes". To visitors arriving from afar, this designation may initially sound like a formal honour reserved for museums or monuments. However, throughout the journey, it becomes clear that this spirit is not trapped in the past; it is woven into the very fabric of everyday life.</p>
+                    <p>Ultimately, the city challenges visitors to reconsider their expectations of beauty and order. Wuhan does not present itself with gentle elegance, but with raw, unfiltered energy. In learning to appreciate this unique urban rhythm—much like the steady flow of the Yangtze—travellers gain a deeper understanding of a city. It is constantly in motion, yet firmly rooted in resilience and life.</p>
+                </div>
+                
+                <!-- Right: The 3 Keywords -->
+                <div class="reflection-keywords">
+                    <div class="keyword-item">
+                        <h3 style="color: var(--charcoal);">STEEL</h3>
+                        <p>Visible in the industrial majesty of the bridges and the unyielding spirit of the Winter Swimmers.</p>
+                    </div>
+                    <div class="keyword-item">
+                        <h3 style="color: var(--wuhan-red);">STEAM</h3>
+                        <p>Emerges in the loud, passionate breakfast culture of Guo Zao. The shouting isn't aggression, but vitality.</p>
+                    </div>
+                    <div class="keyword-item">
+                        <h3 style="color: var(--wuhan-blue);">SOUL</h3>
+                        <p>Found in the poetry of the Yellow Crane Tower and the flow of the Yangtze River.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Section: The Quote -->
+            <div class="reflection-bottom-quote">
+                <p>"Don't be intimidated by the chaos.<br>It is merely the sound of a city fiercely alive."</p>
+            </div>
+        </div>
+        <div class="slide-num">15</div>
+    </div>
+
+    <!-- SLIDE 16: PRACTICAL GUIDE (RESTORED) -->
+    <div class="page" id="slide16">
+        <h2 class="section-title">Practical Guide for Travellers</h2>
+        <div class="guide-grid">
+            <div class="guide-col">
+                <h3>Where to Stay</h3>
+                <ul class="guide-list">
+                    <li><strong>Economy:</strong> Youth hostels near Fine Arts Institute.<br><span class="highlight-price">~80 RMB/night (~MYR 49)</span></li>
+                    <li><strong>Mid-Range:</strong> Hotels near Jianghan Road.<br><span class="highlight-price">~300-500 RMB/night (~MYR 183-305)</span></li>
+                    <li><strong>Luxury:</strong> Five-star hotels along the Waterfront.<br><span class="highlight-price">~800-1500 RMB/night (~MYR 490-915)</span></li>
+                </ul>
+            </div>
+            
+            <div class="guide-col">
+                <h3>Budget Tips</h3>
+                <ul class="guide-list">
+                    <li>Use the <strong>1.5 RMB (~MYR 0.9)</strong> Ferry instead of expensive cruises.</li>
+                    <li>Museums and East Lake are <strong>Free</strong>.</li>
+                    <li>Yellow Crane Tower entry: <span class="highlight-price">75 RMB (~MYR 46)</span>.</li>
+                    <li>Daily Budget: <span class="highlight-price">200-300 RMB (~MYR 122-183)</span>.</li>
+                </ul>
+            </div>
+            
+            <div class="guide-col">
+                <h3>Dos & Don'ts</h3>
+                <ul class="guide-list">
+                    <li><strong>Do:</strong> Download Alipay / WeChat Pay. Cash is rare.</li>
+                    <li><strong>Do:</strong> Bring comfortable walking shoes.</li>
+                    <li><strong>Don't:</strong> Leave passport (ID check).</li>
+                    <li><strong>Don't:</strong> Judge food by setting. Stalls are best.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-num">16</div>
+    </div>
+
+    <!-- SLIDE 17: CONCLUSION -->
+    <div class="page" style="justify-content: center; align-items: center; text-align: center;">
+        <h2 class="section-title" style="border:none; font-size: 3rem;">End of Journey</h2>
+        <p style="font-size: 1.4rem; max-width: 800px; margin: 0 auto 40px auto; color: #555;">
+            Wuhan teaches travellers that beauty is not always quiet—sometimes it is loud, spicy, and raw. Travellers arrive seeking the geographical centre of China but depart with the indomitable rhythm of the River City imprinted in their heart.
+        </p>
+        <div style="width: 100px; height: 3px; background: var(--wuhan-blue); margin: 0 auto 30px auto;"></div>
+        <p style="color: var(--wuhan-red); font-weight: bold; letter-spacing: 3px; font-size: 1.2rem;">SEE YOU IN WUHAN</p>
+        <div class="slide-num">17</div>
+    </div>
+
+</body>
+</html>
