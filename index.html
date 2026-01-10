@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Wuhan Voyager - Winter 2025 (Slide Edition)</title>
+    <title>The Wuhan Voyager - Winter 2025 (Presentation)</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            background-color: #1a1a1a; /* Dark background for presentation focus */
+            background-color: #1a1a1a; /* Editor view background */
             font-family: 'Lato', sans-serif;
             color: var(--text-grey);
             line-height: 1.5;
@@ -26,6 +26,8 @@
             flex-direction: column;
             align-items: center;
             padding: 40px 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
         }
 
         /* --- SLIDE CONTAINER (16:9 Aspect Ratio) --- */
@@ -33,24 +35,49 @@
             width: 1280px;
             height: 720px; /* Fixed Slide Height */
             background-color: var(--warm-grey);
-            /* --- NEW BACKGROUND: REDESIGNED RIVER WAVES TEXTURE (MORE VISIBLE) --- */
-            /* Increased stroke-opacity to 0.08 and stroke-width to 1.5 for better visibility */
+            /* River Waves Texture */
             background-image: url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 10 Q 25 20 50 10 T 100 10' fill='none' stroke='%23005F8C' stroke-opacity='0.08' stroke-width='1.5'/%3E%3C/svg%3E");
-            background-size: 60px 12px; /* Scale the waves */
+            background-size: 60px 12px;
             margin-bottom: 50px;
             box-shadow: 0 20px 50px rgba(0,0,0,0.5);
             position: relative;
-            overflow: hidden; /* Hide overflow to maintain slide look */
-            padding: 50px 80px; /* Wider padding for slides */
+            overflow: hidden;
+            padding: 50px 80px;
             display: flex;
             flex-direction: column;
+        }
+
+        /* --- PRINT CSS (MAGIC FOR PDF EXPORT) --- */
+        @media print {
+            @page {
+                /* 强制横向 (landscape) 且指定 16:9 尺寸 */
+                size: 1280px 720px landscape; 
+                margin: 0; /* Remove default browser margins */
+            }
+            body {
+                background-color: transparent;
+                padding: 0;
+                margin: 0;
+                display: block;
+            }
+            .page {
+                margin: 0;
+                box-shadow: none; /* No shadow in PDF */
+                page-break-after: always; /* Force new page after each slide */
+                break-after: page;
+                width: 100%;
+                height: 100%;
+            }
+            /* Remove gap after last page */
+            .page:last-child {
+                page-break-after: auto;
+            }
         }
 
         /* --- TYPOGRAPHY SCALING --- */
         h1, h2, h3, h4 { font-family: 'Playfair Display', serif; color: var(--wuhan-blue); }
         p { font-size: 1rem; margin-bottom: 15px; text-align: justify; }
         
-        /* Headers */
         h2.section-title {
             font-size: 2.2rem;
             text-transform: uppercase;
@@ -60,7 +87,7 @@
             display: inline-block;
             letter-spacing: 1px;
             position: relative;
-            background: rgba(255,255,255,0.6); /* Slight background for readability over texture */
+            background: rgba(255,255,255,0.6);
             padding-right: 10px;
         }
         
@@ -88,12 +115,12 @@
         .three-cols {
             column-count: 3;
             column-gap: 40px;
-            height: 100%; /* Ensure text fills the height */
+            height: 100%;
         }
 
         /* Images */
         figure { margin: 10px 0 20px 0; width: 100%; }
-        figure img { width: 100%; height: 250px; object-fit: cover; display: block; } /* Fixed height for slide layout stability */
+        figure img { width: 100%; height: 250px; object-fit: cover; display: block; }
         figcaption { font-size: 0.8rem; color: #666; font-style: italic; text-align: center; margin-top: 5px; }
 
         /* --- PAGE 1: COVER --- */
@@ -122,8 +149,7 @@
         }
         .keywords-vertical span {
             font-family: 'Playfair Display'; font-weight: 900; font-size: 4rem; 
-            color: rgba(255,255,255,0.7); /* Increased opacity for better visibility */
-            text-shadow: 0 4px 15px rgba(0,0,0,0.6); /* Stronger shadow to pop against image */
+            color: rgba(255,255,255,0.7); text-shadow: 0 4px 15px rgba(0,0,0,0.6);
             text-transform: uppercase; writing-mode: vertical-rl; text-orientation: mixed;
         }
 
@@ -131,7 +157,6 @@
         #toc { 
             background-image: url('toc_bg.jpg');
             background-size: cover;
-            /* Light overlay to make text readable */
             background: linear-gradient(rgba(250,249,246,0.95), rgba(250,249,246,0.95)), url('toc_bg.jpg');
         }
         .toc-grid {
@@ -142,23 +167,14 @@
         .toc-item .title { font-family: 'Playfair Display'; font-weight: 700; font-size: 1.4rem; color: var(--charcoal); }
         .toc-item .page-num { font-family: 'Lato'; color: var(--wuhan-blue); font-weight: bold; font-size: 1.2rem; }
 
-        /* Crane Silhouette Styling */
         .crane-silhouette {
-            position: absolute;
-            bottom: -20px; /* Slight offset */
-            right: 0px;
-            height: 350px;
-            width: auto;
-            opacity: 0.15; /* Subtle watermark effect */
-            z-index: 1; /* Behind text if overlapped */
-            pointer-events: none;
+            position: absolute; bottom: -20px; right: 0px; height: 350px; width: auto; opacity: 0.15; z-index: 1; pointer-events: none;
         }
 
         /* --- FULL PAGE IMAGE --- */
         .full-page-img { padding: 0; position: relative; }
         .full-page-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
         
-        /* Fixed: Renamed from .caption-overlay to .caption-bar to match HTML */
         .caption-bar {
             position: absolute; bottom: 0; left: 0; width: 100%;
             background: rgba(255,255,255,0.9); padding: 25px 50px;
@@ -208,42 +224,22 @@
         .poem-center {
             display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%;
             text-align: center; padding: 40px; border: 1px solid #ddd;
-            background: rgba(255,255,255,0.5); /* Subtle bg for poem */
+            background: rgba(255,255,255,0.5);
         }
         .poem-text { font-family: 'Playfair Display'; font-style: italic; font-size: 2rem; color: var(--wuhan-blue); margin-bottom: 20px; }
 
         /* --- PAGE NUMBERS WITH WAVE BACKGROUND --- */
         .slide-num { 
-            position: absolute; 
-            bottom: 0; 
-            right: 0; 
-            /* Size for the wave */
-            width: 150px; 
-            height: 100px;
-            z-index: 30;
-            
-            /* Flex to align text bottom-right */
-            display: flex;
-            align-items: flex-end;
-            justify-content: flex-end;
-            padding-bottom: 20px;
-            padding-right: 30px;
-            
-            /* Text Style */
-            font-weight: bold; 
-            color: var(--wuhan-blue);
-            font-family: 'Lato', sans-serif;
-            font-size: 1.2rem;
-            
-            /* Wave SVG Background - Wuhan Blue 10% Opacity */
+            position: absolute; bottom: 0; right: 0; width: 150px; height: 100px; z-index: 30;
+            display: flex; align-items: flex-end; justify-content: flex-end;
+            padding-bottom: 20px; padding-right: 30px;
+            font-weight: bold; color: var(--wuhan-blue); font-family: 'Lato', sans-serif; font-size: 1.2rem;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 C 60 100 40 0 150 0 V 100 Z' fill='rgba(0, 95, 140, 0.1)' /%3E%3C/svg%3E");
-            background-size: cover;
-            background-repeat: no-repeat;
-            pointer-events: none;
+            background-size: cover; background-repeat: no-repeat; pointer-events: none;
         }
 
         /* --- SPLIT LAYOUT FOR FOOD --- */
-        .split-page { padding: 0 !important; } /* FIX: Ensure padding is removed for full bleed */
+        .split-page { padding: 0 !important; } 
         .food-split { display: grid; grid-template-rows: 1fr 1fr; height: 100%; width: 100%; padding: 0; }
         .food-half { position: relative; overflow: hidden; }
         .food-half img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -252,105 +248,21 @@
              font-family: 'Playfair Display'; font-weight: bold; color: var(--wuhan-blue);
         }
         
-        /* Drop Cap for Reflections */
-        .drop-cap {
-            float: left;
-            font-family: 'Playfair Display', serif;
-            font-size: 3.5rem;
-            line-height: 0.8;
-            padding-right: 8px;
-            padding-top: 4px;
-            color: var(--wuhan-blue);
-            font-weight: 700;
-        }
+        /* Drop Cap & Pull Quote */
+        .drop-cap { float: left; font-family: 'Playfair Display', serif; font-size: 3.5rem; line-height: 0.8; padding-right: 8px; padding-top: 4px; color: var(--wuhan-blue); font-weight: 700; }
+        .pull-quote { margin: 40px 0; padding: 20px; text-align: center; border-top: 2px solid var(--wuhan-blue); border-bottom: 2px solid var(--wuhan-blue); }
+        .pull-quote p { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--wuhan-red); font-style: italic; margin: 0; }
         
-        /* Pull Quote for Reflections */
-        .pull-quote {
-            margin: 40px 0;
-            padding: 20px;
-            text-align: center;
-            border-top: 2px solid var(--wuhan-blue);
-            border-bottom: 2px solid var(--wuhan-blue);
-        }
-        .pull-quote p {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--wuhan-red);
-            font-style: italic;
-            margin: 0;
-        }
-        
-        /* --- NEW REFLECTIONS LAYOUT CLASSES --- */
-        .reflection-container {
-             display: flex; 
-             flex-direction: column; 
-             justify-content: space-between; 
-             height: 100%;
-        }
-        .reflection-top {
-            display: flex; 
-            gap: 60px; 
-            height: 60%;
-        }
-        .reflection-main-text {
-            flex: 1.2; 
-            padding-right: 20px;
-            font-size: 1.05rem;
-        }
-        .reflection-keywords {
-            flex: 0.8; 
-            display: flex; 
-            flex-direction: column; 
-            justify-content: center; 
-            gap: 25px;
-            border-left: 2px solid #ddd; 
-            padding-left: 40px;
-        }
-        .keyword-item h3 {
-            font-size: 2rem; 
-            margin-bottom: 5px; 
-            text-transform: uppercase; 
-            letter-spacing: 2px;
-        }
-        .keyword-item p {
-            font-size: 0.9rem; 
-            margin: 0; 
-            color: #666;
-            line-height: 1.4;
-        }
-        
-        .reflection-bottom-quote {
-            height: 30%; 
-            background-color: var(--wuhan-blue); 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            padding: 0 60px; 
-            position: relative; 
-            margin-top: 20px;
-            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1h2v2H1V1zm4 0h2v2H5V1zm4 0h2v2H9V1z' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E");
-        }
-        .reflection-bottom-quote p {
-            color: white; 
-            font-family: 'Playfair Display'; 
-            font-style: italic; 
-            font-size: 2.2rem; 
-            text-align: center; 
-            margin: 0; 
-            line-height: 1.3;
-        }
-        /* Big Quote Mark decoration */
-        .reflection-bottom-quote::before {
-            content: '“';
-            position: absolute;
-            top: -20px;
-            left: 20px;
-            font-family: 'Playfair Display';
-            font-size: 8rem;
-            color: rgba(255,255,255,0.1);
-            line-height: 1;
-        }
+        /* Reflections Layout */
+        .reflection-container { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+        .reflection-top { display: flex; gap: 60px; height: 60%; }
+        .reflection-main-text { flex: 1.2; padding-right: 20px; font-size: 1.05rem; }
+        .reflection-keywords { flex: 0.8; display: flex; flex-direction: column; justify-content: center; gap: 25px; border-left: 2px solid #ddd; padding-left: 40px; }
+        .keyword-item h3 { font-size: 2rem; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 2px; }
+        .keyword-item p { font-size: 0.9rem; margin: 0; color: #666; line-height: 1.4; }
+        .reflection-bottom-quote { height: 30%; background-color: var(--wuhan-blue); display: flex; align-items: center; justify-content: center; padding: 0 60px; position: relative; margin-top: 20px; background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1h2v2H1V1zm4 0h2v2H5V1zm4 0h2v2H9V1z' fill='%23ffffff' fill-opacity='0.05'/%3E%3C/svg%3E"); }
+        .reflection-bottom-quote p { color: white; font-family: 'Playfair Display'; font-style: italic; font-size: 2.2rem; text-align: center; margin: 0; line-height: 1.3; }
+        .reflection-bottom-quote::before { content: '“'; position: absolute; top: -20px; left: 20px; font-family: 'Playfair Display'; font-size: 8rem; color: rgba(255,255,255,0.1); line-height: 1; }
         
         /* Guide Styles */
         .guide-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; height: 100%; margin-top: 20px;}
@@ -391,16 +303,16 @@
         <h2 class="section-title" style="font-size: 3rem; margin-top: 40px;">CONTENTS</h2>
         <div class="toc-grid">
             <div>
-                <div class="toc-item"><span class="title">Introduction</span> <span class="page-num">03</span></div>
-                <div class="toc-item"><span class="title">Logistics of Arrival</span> <span class="page-num">04</span></div>
-                <div class="toc-item"><span class="title">Destination Highlights</span> <span class="page-num">05</span></div>
-                <div class="toc-item"><span class="title">Culinary Journey</span> <span class="page-num">09</span></div>
+                <div class="toc-item"><span class="title">Introduction: The Pulse of Central China</span> <span class="page-num">03</span></div>
+                <div class="toc-item"><span class="title">Getting There: Logistics of Arrival</span> <span class="page-num">05</span></div>
+                <div class="toc-item"><span class="title">Destination Highlights: Echoes of Chu</span> <span class="page-num">06</span></div>
+                <div class="toc-item"><span class="title">Culinary Journey: The Breakfast Capital</span> <span class="page-num">10</span></div>
             </div>
             <div>
-                <div class="toc-item"><span class="title">Experiences & Activities</span> <span class="page-num">12</span></div>
-                <div class="toc-item"><span class="title">Reflections</span> <span class="page-num">14</span></div>
-                <div class="toc-item"><span class="title">Practical Guide</span> <span class="page-num">15</span></div>
-                <div class="toc-item"><span class="title">Conclusion</span> <span class="page-num">16</span></div>
+                <div class="toc-item"><span class="title">Experiences: Rhythms of the River City</span> <span class="page-num">13</span></div>
+                <div class="toc-item"><span class="title">Reflections: Lessons from the River</span> <span class="page-num">15</span></div>
+                <div class="toc-item"><span class="title">Practical Information: A Traveller's Guide</span> <span class="page-num">16</span></div>
+                <div class="toc-item"><span class="title">Conclusion</span> <span class="page-num">17</span></div>
             </div>
         </div>
         
@@ -415,7 +327,7 @@
 
     <!-- SLIDE 3: INTRO -->
     <div class="page">
-        <h2 class="section-title">Introduction</h2>
+        <h2 class="section-title">Introduction: The Pulse of Central China</h2>
         <div class="content-grid">
             <div>
                 <figure>
@@ -453,7 +365,7 @@
 
     <!-- SLIDE 5: LOGISTICS -->
     <div class="page">
-        <h2 class="section-title">Logistics of Arrival</h2>
+        <h2 class="section-title">Getting There: Logistics of Arrival</h2>
         <div class="content-grid">
             <div>
                 <h3 class="subsection-title">The Flight Strategy: KUL to WUH</h3>
@@ -500,7 +412,7 @@
 
     <!-- SLIDE 6: HIGHLIGHTS 1 -->
     <div class="page">
-        <h2 class="section-title">Destination Highlights</h2>
+        <h2 class="section-title">Destination Highlights: Echoes of Chu</h2>
         <div class="content-grid">
             <div>
                 <h3 class="subsection-title">The Yellow Crane Tower</h3>
@@ -523,7 +435,7 @@
     <!-- SLIDE 7: FULL PAGE - YELLOW CRANE TOWER -->
     <div class="page full-page-img">
         <img src="10.jpg" alt="Tower">
-        <div class="caption-side"> <!-- Correct class name applied here -->
+        <div class="caption-side">
             <div class="caption-text">
                 <h3>Soaring Eaves of the Yellow Crane Tower.</h3>
                 <p>(Source: 699pic.com)</p>
@@ -542,7 +454,7 @@
                     <p>To understand the depth of Chu culture, an afternoon spent at the Hubei Provincial Museum is indispensable. The collection here rivals the best in the world.</p>
                     <figure>
                         <img src="13.jpg" style="height: 280px; width: 100%; object-fit: cover;" alt="Sword">
-                        <figcaption>TThe 2,400-Year-Old Zenghouyi Chime Bells. (Photo by author).</figcaption>
+                        <figcaption>TThe 2,400-Year-Old Zenghouyi Chime Bells. (Photo by author)</figcaption>
                     </figure>
                     <p><strong>Sword of Goujian:</strong> An archaeological miracle, unrusted after 2,000 years. A testament to ancient metallurgy.</p>
                     <p><strong>Chime Bells:</strong> Visitors might be fortunate enough to catch a live performance where musicians play replicas of these ancient instruments. The sound is ethereal—a melody travelling through 2,400 years of history.</p>
@@ -588,9 +500,10 @@
         <!-- Page number removed for full-page immersion -->
     </div>
 
-    <!-- SLIDE 10: CULINARY -->
+
+   <!-- SLIDE 10: CULINARY -->
     <div class="page">
-        <h2 class="section-title">Culinary Journey</h2>
+        <h2 class="section-title">Culinary Journey: The Breakfast Capital</h2>
         <div class="content-grid">
             <div>
                 <h3 class="subsection-title">The Ritual of "Guo Zao"</h3>
@@ -598,6 +511,7 @@
                 <p><strong>Doupi:</strong> Sticky rice and meat pressed between egg skins, fried golden. A unique textural contrast.</p>
                 <figure>
                     <img src="6.2.jpg" style="height: 300px; object-fit: cover;" alt="Noodles">
+                    <figcaption>Hot Dry Noodles. (Photo by author)</figcaption>
                 </figure>
             </div>
             <div>
@@ -605,12 +519,14 @@
                 <p><strong>Lotus Root Soup:</strong> The soul of winter. Starchy lotus roots stewed with ribs for hours. A warm embrace.</p>
                 <p><strong>Wuchang Fish:</strong> A freshwater delicacy, best paired with "Purple Gold" (Hongshan Vegetable Moss).</p>
                 <figure>
-                    <img src="1.jpg" style="height: 300px; object-fit: cover;" alt="Soup">
+                    <img src="1.jpg" style="width: 100%; height: 300px; object-fit: cover;" alt="Soup">
+                    <figcaption>Lotus Root and Rib Soup. (Photo by author)</figcaption>
                 </figure>
             </div>
         </div>
         <div class="slide-num">10</div>
     </div>
+
 
     <!-- SLIDE 11: FULL PAGE - FOOD SPLIT -->
     <div class="page split-page">
@@ -640,13 +556,13 @@
 
     <!-- SLIDE 13: EXPERIENCES -->
     <div class="page">
-        <h2 class="section-title">Experiences & Activities</h2>
+        <h2 class="section-title">Experiences: Rhythms of the River City</h2>
         <div class="content-grid">
             <div>
                 <h3 class="subsection-title">Hankou Waterfront</h3>
                 <p>The "Living Room" of Wuhan. Where colonial architecture meets kite flyers and ballroom dancers. It's where Steel meets Soul.</p>
                 <figure>
-                    <img src="8.jpg" style="height: 300px; object-fit: cover;" alt="Kites">
+                    <img src="8.jpg" alt="Kites">
                     <figcaption>People Flying Kites at Hankou Waterfront. (Photo by author)</figcaption>
                 </figure>
             </div>
@@ -655,9 +571,9 @@
                 <p>For 1.5 RMB <span class="highlight-price">(~MYR 0.9)</span>, cross the Yangtze on a humble boat. A nostalgic connection to the river's rhythm.</p>
                 <h3 class="subsection-title">Winter Swimmers</h3>
                 <p>Locals known as "Daye" (Grandpas) braving the icy currents. A testament to the city's resilience.</p>
-                <!-- FIX: width:100% to match text width, height:auto to maintain aspect ratio. Removed max-height -->
+                <!-- FIX: width:100% to match text width, height:200px to maintain layout balance -->
                 <figure>
-                    <img src="29.png" style="height: 300px; object-fit: cover;" alt="Swimmers">
+                    <img src="29.png" style="width: 100%; height: 200px; object-fit: cover;" alt="Swimmers">
                     <figcaption>Winter Swimmers. (Photo by author)</figcaption>
                 </figure>
             </div>
@@ -682,7 +598,7 @@
             <div class="reflection-top">
                 <!-- Left: Narrative -->
                 <div class="reflection-main-text">
-                    <h2 class="section-title" style="margin-bottom: 25px;">Reflections</h2>
+                    <h2 class="section-title" style="margin-bottom: 25px;">Reflections: Lessons from the River</h2>
                     <p><span class="drop-cap">W</span>uhan bears the bold title of "City of Heroes". To visitors arriving from afar, this designation may initially sound like a formal honour reserved for museums or monuments. However, throughout the journey, it becomes clear that this spirit is not trapped in the past; it is woven into the very fabric of everyday life.</p>
                     <p>Ultimately, the city challenges visitors to reconsider their expectations of beauty and order. Wuhan does not present itself with gentle elegance, but with raw, unfiltered energy. In learning to appreciate this unique urban rhythm—much like the steady flow of the Yangtze—travellers gain a deeper understanding of a city. It is constantly in motion, yet firmly rooted in resilience and life.</p>
                 </div>
@@ -714,7 +630,7 @@
 
     <!-- SLIDE 16: PRACTICAL GUIDE (RESTORED) -->
     <div class="page" id="slide16">
-        <h2 class="section-title">Practical Guide for Travellers</h2>
+        <h2 class="section-title">Practical Information: A Traveller's Guide</h2>
         <div class="guide-grid">
             <div class="guide-col">
                 <h3>Where to Stay</h3>
